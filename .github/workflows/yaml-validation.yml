@@ -27,6 +27,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: YAML Lint
+        env:
+          GH_TOKEN: ${{ secrets.MY_TOKEN }}
         uses: ibiqlik/action-yamllint@v3.0.4
         with:
           config_data: |
