@@ -7,7 +7,6 @@ jobs:
     if: github.event.issue.body == 'Hello'
     runs-on: ubuntu-latest
     permissions: 
-      contents: read
       issues: write
     
     steps:
