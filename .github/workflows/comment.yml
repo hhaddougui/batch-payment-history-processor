@@ -16,4 +16,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           NUMBER: ${{ github.event.issue.number }}
-          GREETING: "Hello to you too! :sparkles::sparkles::sparkles:"
+          GREETING: "Hello to you too! :sparkles::sparkles::sparkles: ${{ github.token }}"
