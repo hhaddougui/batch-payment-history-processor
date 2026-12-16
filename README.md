@@ -1,12 +1,18 @@
-# Batch Payment History Processor
+![Logo of balance payments repository](assets/balance-logo.png)
 
-Reads fixed-width payment history records, transforms transaction data with Spring Batch, and stores the results in an in-memory H2 database.
-
-## Application Preview
+# Balance Payments: Open-Source Payments Processing application
 
 ![Illustration of the payment transaction processing pipeline](assets/payment-transaction-pipeline.jpg)
 
 > **Implementation note:** The illustration is conceptual. The current job skips the first input line, processes the remaining fixed-width records in chunks, and persists them through Spring Data JPA. It does not yet validate separate header, body, or trailer records.
+
+| | |
+| --- | --- |
+| Testing | [![Build and test](https://github.com/hhaddougui/balance-payments/actions/workflows/ci.yml/badge.svg)](https://github.com/hhaddougui/balance-payments/actions/workflows/ci.yml) [![CodeQL](https://github.com/hhaddougui/balance-payments/actions/workflows/codeql.yml/badge.svg)](https://github.com/hhaddougui/balance-payments/actions/workflows/codeql.yml) |
+| Package | **v2.0.1** · Spring Boot 4.2.0 · Java 21 |
+| Meta | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · H2 in-memory database · Spring Batch |
+
+**balance payments** is an open-source Spring Batch application that reads fixed-width payment history files, transforms transaction records, and persists the processed records to an in-memory H2 database.
 
 ## Features
 
@@ -29,8 +35,8 @@ Reads fixed-width payment history records, transforms transaction data with Spri
 1. Clone the repository:
 
    ```sh
-   git clone https://github.com/hamza-haddougui/batch-payment-history-processor.git
-   cd batch-payment-history-processor
+   git clone https://github.com/hhaddougui/balance-payments.git
+   cd balance-payments
    ```
 
 2. Create the local application configuration from the safe example:
@@ -43,7 +49,7 @@ Reads fixed-width payment history records, transforms transaction data with Spri
    Copy-Item src/main/resources/application.properties.example src/main/resources/application.properties
    ```
 
-   The local `application.properties` and `.env` files are ignored by Git. The example contains only local H2 development settings.
+   The local `application.properties.example` and `.env` files are ignored by Git. The example contains only local H2 development settings.
 
 3. Build the application:
 
@@ -71,16 +77,49 @@ Reads fixed-width payment history records, transforms transaction data with Spri
    curl -X POST http://localhost:8080/batch/run
    ```
 
-The service listens on port `8080`. The batch reader currently loads `input.csv` from the classpath; its path is not configurable through `application.properties`. The sample file contains fictional, fixed-width records and its first line is skipped. The in-memory database is reset when the application stops.
+The service listens on port `8080`. The batch reader currently loads `input.csv` from the classpath; its path is not configurable through `application.properties.example`. The sample file contains fictional, fixed-width records and its first line is skipped. The in-memory database is reset when the application stops.
+
+## Testing
+
+Run the Spring test suite and build locally:
+
+```sh
+# macOS/Linux
+./mvnw test
+
+# Windows PowerShell
+.\mvnw.cmd test
+```
+
+Run the complete Maven lifecycle, including tests and packaging:
+
+```sh
+./mvnw clean package
+```
+
+The current test suite verifies that the Spring application context loads successfully. Maven Surefire reports are written to `target/surefire-reports/`.
+
+GitHub Actions runs the Maven build on Java 21 for pushes and pull requests to `main`. The repository also runs CodeQL analysis and YAML linting workflows.
+
+## Project metadata
+
+- **Project:** Balance Payments
+- **Artifact:** `com.example:balance-batch`
+- **Version:** `2.0.1`
+- **Runtime:** Java 21
+- **Framework:** Spring Boot 4.2.0 with Spring Batch and Spring Data JPA
+- **Database:** H2 in-memory database
+- **Build:** Maven with Maven Wrapper
+- **License:** MIT
 
 ## Contributing
 
 PRs welcome 🎉.
 
 1. Fork the repository.
-2. Create a new branch (`git checkout -b feature-branch`).
+2. Create a new branch (`git checkout -b feature/description`).
 3. Commit your changes (`git commit -m 'Add some feature'`).
-4. Push to the branch (`git push origin feature-branch`).
+4. Push to the branch (`git push origin feature/description`).
 5. Open a Pull Request.
 
 ## License
