@@ -2,23 +2,23 @@
 
 # Balance Payments: Open-Source Payments Processing application
 
-![Illustration of the payment transaction processing pipeline](assets/payment-transaction-pipeline.jpg)
-
-> **Implementation note:** The illustration is conceptual. The current job skips the first input line, processes the remaining fixed-width records in chunks, and persists them through Spring Data JPA. It does not yet validate separate header, body, or trailer records.
-
 | | |
 | --- | --- |
 | Testing | [![Build and test](https://github.com/hhaddougui/balance-payments/actions/workflows/ci.yml/badge.svg)](https://github.com/hhaddougui/balance-payments/actions/workflows/ci.yml) [![CodeQL](https://github.com/hhaddougui/balance-payments/actions/workflows/codeql.yml/badge.svg)](https://github.com/hhaddougui/balance-payments/actions/workflows/codeql.yml) |
-| Package | **v2.0.1** · Spring Boot 4.2.0 · Java 21 |
-| Meta | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · H2 in-memory database · Spring Batch |
+| Package | [![Java 21](https://img.shields.io/badge/Java-21-orange.svg)](https://openjdk.org/projects/jdk/21/) [![Spring Boot](https://img.shields.io/maven-central/v/org.springframework.boot/spring-boot-starter-parent.svg?label=Spring%20Boot)](https://central.sonatype.com/artifact/org.springframework.boot/spring-boot-starter-parent) [![Maven](https://img.shields.io/badge/Maven-Wrapper-C71A36.svg?logo=apachemaven&logoColor=white)](https://maven.apache.org/) |
+| Meta | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **balance payments** is an open-source Spring Batch application that reads fixed-width payment history files, transforms transaction records, and persists the processed records to an in-memory H2 database.
+
+![Illustration of the payment transaction processing pipeline](assets/payment-transaction-pipeline.jpg)
+
+> **Implementation note:** The illustration is conceptual. The current job skips the first input line, processes the remaining fixed-width records in chunks, and persists them through Spring Data JPA. It does not yet validate separate header, body, or trailer records.
 
 ## Features
 
 - Reads the bundled `src/main/resources/input.csv` file with a fixed-width tokenizer.
 - Processes records in Spring Batch chunks of 10.
-- Maps input fields, uppercases card types, and formats balances as USD.
+- Maps input fields, uppercases card types, and formats balances.
 - Saves processed records to an in-memory H2 database using Spring Data JPA.
 - Starts a batch run through `POST /batch/run` (or `GET /batch/run`).
 - Exposes the H2 console at `/h2-console` while the application is running.
@@ -111,6 +111,7 @@ GitHub Actions runs the Maven build on Java 21 for pushes and pull requests to `
 - **Database:** H2 in-memory database
 - **Build:** Maven with Maven Wrapper
 - **License:** MIT
+- **Package metadata:** Java 21, Spring Boot 4.2.0, Maven artifact `com.example:balance-batch:2.0.1`
 
 ## Contributing
 
